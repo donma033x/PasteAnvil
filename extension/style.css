@@ -54,3 +54,20 @@ button.secondary:hover { background: #eef3fe; }
 .text-size { font-size: 13px; margin: 8px 0 14px; color: #4b4f56; }
 .actions { flex-wrap: wrap; }
 .foot { margin-top: 24px; font-size: 12px; color: #8a919c; }
+
+.capture-controls { margin-bottom: 16px; }
+.capture-controls h2, .history h2 { margin: 0 0 8px; font-size: 16px; }
+#captureState { margin: 0; font-weight: 600; }
+#captureState.is-active { color: #9b252a; }
+.history { margin-top: 16px; }
+#historySearch { box-sizing: border-box; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid #9aa4b2; border-radius: 6px; font: inherit; }
+#historyItems { margin: 0; padding: 0; list-style: none; }
+#historyItems li { border-top: 1px solid #e0e4e9; padding: 10px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; overflow-wrap: anywhere; }
+.history-title { flex: 1 0 160px; min-width: 0; white-space: pre-wrap; }
+.history-thumb { width: 58px; height: 42px; object-fit: contain; border: 1px solid #d8dce3; background: #f4f5f7; }
+#historyItems button, #historyConfirm button { padding: 5px 9px; font-size: 13px; }
+button:disabled { opacity: .65; cursor: default; }
+
+.preview-wrap { margin: 14px 0 0; }
+.dropzone { padding: 20px 16px; margin-top: 14px; }
+.status:empty { min-height: 0; margin: 0; }

@@ -10,22 +10,24 @@
 <main class="page">
   <header class="head">
     <h1>PasteAnvil 剪贴板工作台</h1>
-    <p class="sub">粘贴图片或纯文本，在本机预览。图片可保存为 PNG，文字可复制或保存为 TXT。不联网、不留历史，也不会在后台读取剪贴板。</p>
+    <p class="sub">粘贴图片或纯文本，在本机预览。图片可保存为 PNG，文字可复制或保存为 TXT。默认只处理手动粘贴。可选择开启本地自动捕获。</p>
   </header>
 
-  <section id="capability" class="capability" hidden></section>
-
-  <section id="dropzone" class="dropzone" tabindex="0" aria-describedby="hint">
-    <p id="hint" class="hint">按 <kbd id="pasteKey">Ctrl</kbd> + <kbd>V</kbd> 粘贴图片或文字</p>
-    <p class="hint-sub" id="emptyState">支持剪贴板提供的位图和纯文本。链接只显示为文字，不打开也不下载。</p>
+  <section class="result capture-controls" aria-labelledby="captureTitle">
+    <h2 id="captureTitle">自动捕获与历史</h2>
+    <p id="captureState" role="status" aria-live="polite">正在检查捕获状态…</p>
+    <p class="text-size">开启后，浏览器运行期间会在后台检查系统剪贴板，并在此浏览器配置内保存图片和纯文本。可能包含密码、验证码或其他敏感内容，无法保证过滤。处理和存储都在本机。关闭浏览器后不会继续捕获，下次打开需重新开启。短时间连续复制可能漏记。</p>
+    <div class="actions">
+      <button id="captureToggle" type="button" disabled>开启自动捕获</button>
+      <button id="captureForget" type="button" class="secondary" hidden>撤销读取权限</button>
+    </div>
   </section>
+
+  <section id="capability" class="capability" hidden></section>
 
   <p id="status" class="status" role="status" aria-live="polite"></p>
 
   <section id="result" class="result" hidden>
-    <figure class="preview-wrap">
-      <img id="preview" class="preview" alt="剪贴板图片预览" draggable="false">
-    </figure>
     <dl class="meta">
       <div><dt>尺寸</dt><dd id="metaSize">-</dd></div>
       <div><dt>体积</dt><dd id="metaBytes">-</dd></div>
@@ -37,6 +39,9 @@
       <button id="clearBtn" type="button" class="secondary">清空</button>
     </div>
     <p id="savedNote" class="saved-note" hidden></p>
+    <figure class="preview-wrap">
+      <img id="preview" class="preview" alt="剪贴板图片预览" draggable="false">
+    </figure>
   </section>
 
   <section id="textResult" class="result" hidden aria-labelledby="textHeading">
@@ -51,10 +56,27 @@
     <p id="textSavedNote" class="saved-note" hidden></p>
   </section>
 
+  <section id="dropzone" class="dropzone" tabindex="0" aria-describedby="hint">
+    <p id="hint" class="hint">按 <kbd id="pasteKey">Ctrl</kbd> + <kbd>V</kbd> 粘贴图片或文字</p>
+    <p class="hint-sub" id="emptyState">支持剪贴板提供的位图和纯文本。链接只显示为文字，不打开也不下载。</p>
+  </section>
+
+  <section class="result history" aria-labelledby="historyTitle">
+    <h2 id="historyTitle">本地历史</h2>
+    <label for="historySearch">搜索历史文字</label>
+    <input id="historySearch" type="search" maxlength="200" placeholder="输入文字关键词">
+    <p id="historyState" class="text-size" aria-live="polite"></p>
+    <ol id="historyItems"></ol>
+    <div class="actions"><button id="historyClear" type="button" class="secondary">清空所有历史</button></div>
+    <p id="historyConfirm" class="text-size" hidden>清空将删除全部历史（含置顶）并暂停捕获。<button id="historyConfirmBtn" type="button">确认清空</button><button id="historyCancel" class="secondary" type="button">取消</button></p>
+  </section>
+
   <footer class="foot">
     <p>保存的文件由浏览器放入下载目录(可能询问位置),上传用完之后可在下载记录里“在文件夹中显示”并手动删除。</p>
   </footer>
 </main>
+<script src="history.js"></script>
 <script src="workbench.js"></script>
+<script src="history-ui.js"></script>
 </body>
 </html>

@@ -37,6 +37,7 @@
   };
 
   var current = null;
+  var historyKey = null;
   var pasteVersion = 0;
 
   function isMacPlatform() {
@@ -177,6 +178,7 @@
   function resetPreview() {
     if (current && current.url) URL.revokeObjectURL(current.url);
     current = null;
+    historyKey = null;
     els.preview.removeAttribute('src');
     els.result.hidden = true;
     els.textPreview.textContent = '';
@@ -192,7 +194,7 @@
     setStatus('已于 ' + t + ' 从这次粘贴读取' + kind + '，仅在本机处理，未联网。', false);
   }
 
-  function showText(text, startedAt) {
+  function showText(text, startedAt, key) {
     // Enforce a UTF-8 byte limit without allocating an encoded copy of a huge input.
     var blob = text.length <= MAX_TEXT_BYTES ? new Blob([text], { type: 'text/plain;charset=utf-8' }) : null;
     if (!blob || blob.size > MAX_TEXT_BYTES) {
@@ -202,14 +204,16 @@
     var url = URL.createObjectURL(blob);
     resetPreview();
     current = { kind: 'text', text: text, url: url };
+    historyKey = key || null;
     els.textPreview.textContent = text;
     els.textSize.textContent = 'UTF-8 · ' + formatBytes(blob.size);
     els.textResult.hidden = false;
     readStatus('文本', startedAt);
   }
 
-  function showImage(state) {
+  function showImage(state, key) {
     resetPreview();
+    historyKey = key || null;
     current = state;
     els.preview.src = state.url;
     els.result.hidden = false;
@@ -221,10 +225,13 @@
   }
 
   function handlePasteEvent(e) {
+    processPaste(e.clipboardData, () => e.preventDefault());
+  }
+
+  function processPaste(data, cancel, key) {
     var version = ++pasteVersion;
     var startedAt = new Date();
-    var data = e.clipboardData;
-    e.preventDefault();
+    cancel();
     var file = pickImageFile(data);
     if (!file) {
       var text = data ? data.getData('text/plain') : '';
@@ -278,8 +285,9 @@
         showImage({
           kind: 'image', blob: png, url: url, width: finalDims.width, height: finalDims.height,
           sourceType: sourceType, reencoded: out.reencoded
-        });
-        readStatus(' 1 张图片', startedAt);
+        }, key);
+        if (key) setStatus('已打开历史图片。', false);
+        else readStatus(' 1 张图片', startedAt);
       });
     }).catch(function (err) {
       if (version !== pasteVersion) return;
@@ -344,6 +352,16 @@
     });
     els.dropzone.addEventListener('click', function () { els.dropzone.focus(); });
   }
+
+  window.PastePreview = {
+    empty: () => !current,
+    clear: clearCurrent,
+    key: () => historyKey,
+    open: function (row) {
+      if (row.kind === 'text') { pasteVersion++; showText(row.text, new Date(), row.key); setStatus('已打开历史文本。', false); return; }
+      processPaste({ files: [row.blob] }, () => {}, row.key);
+    }
+  };
 
   init();
 })();
