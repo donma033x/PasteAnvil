@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PasteAnvil 剪贴板工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <h1>PasteAnvil 剪贴板工作台</h1>
+    <p class="sub">粘贴图片或纯文本，在本机预览。图片可保存为 PNG，文字可复制或保存为 TXT。不联网、不留历史，也不会在后台读取剪贴板。</p>
+  </header>
+
+  <section id="capability" class="capability" hidden></section>
+
+  <section id="dropzone" class="dropzone" tabindex="0" aria-describedby="hint">
+    <p id="hint" class="hint">按 <kbd id="pasteKey">Ctrl</kbd> + <kbd>V</kbd> 粘贴图片或文字</p>
+    <p class="hint-sub" id="emptyState">支持剪贴板提供的位图和纯文本。链接只显示为文字，不打开也不下载。</p>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section id="result" class="result" hidden>
+    <figure class="preview-wrap">
+      <img id="preview" class="preview" alt="剪贴板图片预览" draggable="false">
+    </figure>
+    <dl class="meta">
+      <div><dt>尺寸</dt><dd id="metaSize">-</dd></div>
+      <div><dt>体积</dt><dd id="metaBytes">-</dd></div>
+      <div><dt>来源格式</dt><dd id="metaSource">-</dd></div>
+      <div><dt>输出</dt><dd id="metaOutput">-</dd></div>
+    </dl>
+    <div class="actions">
+      <button id="saveBtn" type="button">保存 PNG</button>
+      <button id="clearBtn" type="button" class="secondary">清空</button>
+    </div>
+    <p id="savedNote" class="saved-note" hidden></p>
+  </section>
+
+  <section id="textResult" class="result" hidden aria-labelledby="textHeading">
+    <h2 id="textHeading">纯文本预览</h2>
+    <pre id="textPreview" class="text-preview" tabindex="0" aria-labelledby="textHeading" dir="auto"></pre>
+    <p id="textSize" class="text-size"></p>
+    <div class="actions">
+      <button id="copyTextBtn" type="button">复制文本</button>
+      <button id="saveTextBtn" type="button" class="secondary">保存 TXT</button>
+      <button id="clearTextBtn" type="button" class="secondary">清空</button>
+    </div>
+    <p id="textSavedNote" class="saved-note" hidden></p>
+  </section>
+
+  <footer class="foot">
+    <p>保存的文件由浏览器放入下载目录(可能询问位置),上传用完之后可在下载记录里“在文件夹中显示”并手动删除。</p>
+  </footer>
+</main>
+<script src="workbench.js"></script>
+</body>
+</html>
